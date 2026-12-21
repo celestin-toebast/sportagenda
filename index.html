@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sportagenda · Célestin</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f2328">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2328;--muted:#646b73;--line:#e6e8eb;--bg:#f5f6f7;--red:#d81f26}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Montserrat,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 20px 28px}
+header .w,main{max-width:720px;margin:0 auto}
+h1{font-size:30px;font-weight:800;margin:0;letter-spacing:-.02em}
+h1 b{color:var(--red)}
+header p{margin:6px 0 0;color:#c4c8cc;font-size:14px}
+main{padding:18px 16px 40px}
+.feed{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:center}
+.feed h2{font-size:17px;margin:0;font-weight:700}
+.meta{grid-column:1;font-size:13px;color:var(--muted)}
+.meta .bad{color:var(--red);font-weight:700}
+.btns{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:6px}
+a.btn,button.btn{font:inherit;font-size:13px;font-weight:700;padding:9px 14px;border-radius:9px;text-decoration:none;text-align:center;border:0;cursor:pointer;white-space:nowrap}
+a.btn{background:var(--red);color:#fff}
+button.btn{background:#eef0f2;color:var(--ink)}
+.feed.all{border:2px solid var(--ink)}
+.help{font-size:14px;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 18px}
+.help b{color:var(--ink)}
+footer{text-align:center;font-size:12px;color:var(--muted);margin-top:24px}
+footer a{color:inherit}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+@media (max-width:460px){.feed{grid-template-columns:1fr}.btns{grid-column:1;grid-row:auto;flex-direction:row}.btns>*{flex:1}}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Sport<b>agenda</b></h1><p>Alle wedstrijden in je eigen agenda, in Nederlandse tijd. Wordt 4× per dag bijgewerkt.</p></div></header>
+<main>
+<div id="list"></div>
+<div class="help">
+<p><b>iPhone:</b> tik op <b>Abonneren</b> en kies <i>Abonneer</i>. Ververs-tijd zet je in Instellingen → Agenda → Accounts → Geabonneerde agenda's → Haal nieuwe gegevens op.</p>
+<p><b>Google Agenda:</b> tik op <b>Kopieer link</b>, ga op een computer naar Google Agenda → Andere agenda's → + → <i>Via URL</i> en plak de link. Google ververst traag (soms pas na een halve dag).</p>
+<p><b>Alles</b> bevat alle agenda's behalve de volledige Premier League; die is los te nemen als je echt elke wedstrijd wilt.</p>
+</div>
+<footer>Bronnen: Jolpica-F1, MotoGP.com, FixtureDownload.com · wielrennen en hardlopen met de hand bijgehouden · <a href="https://celestintoebast.nl">celestintoebast.nl</a></footer>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const FEEDS=[
+ ["alles","🏆 Alles","Alle agenda's hieronder in één (zonder volledige Premier League)"],
+ ["f1","🏎️ Formule 1","Kwalificatie, sprint en race"],
+ ["motogp","🏍️ MotoGP","Kwalificatie, sprint en race"],
+ ["feyenoord","⚽ Feyenoord","Eredivisie en Europees"],
+ ["topduels","⚽⭐ Topduels Spanje & Duitsland","Real, Barça, Atlético · Bayern, Dortmund, Leverkusen, Leipzig onderling"],
+ ["premier-league","⚽ Premier League","Alle 380 wedstrijden"],
+ ["wielrennen","🚴 Wielrennen","Klassiekers en grote rondes"],
+ ["hardlopen","🏃 Mijn wedstrijden","CPC, Enschede, Zwolle, Berlijn"]
+];
+const base=location.origin+location.pathname.replace(/[^/]*$/,'')+'feeds/';
+const fmt=s=>{try{return new Date(s).toLocaleString('nl-NL',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch(e){return s}};
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),1800)}
+function render(st){
+ const list=document.getElementById('list');list.innerHTML='';
+ for(const [slug,name,sub] of FEEDS){
+  const s=(st&&st[slug])||{};const https=base+slug+'.ics';const webcal=https.replace(/^https?:/,'webcal:');
+  let meta=sub;
+  if(slug!=='alles'){ if(s.ok===false) meta+=` · <span class="bad">bron gaf een fout; vorige versie blijft staan</span>`; else if(s.events!=null) meta+=` · ${s.events} items · bijgewerkt ${fmt(s.updated)}`; }
+  const d=document.createElement('div');d.className='feed'+(slug==='alles'?' all':'');
+  d.innerHTML=`<h2>${name}</h2><div class="meta">${meta}</div><div class="btns"><a class="btn" href="${webcal}">Abonneren</a><button class="btn" data-u="${https}">Kopieer link</button></div>`;
+  list.appendChild(d);
+ }
+ list.querySelectorAll('button[data-u]').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText(b.dataset.u);toast('Link gekopieerd')}catch(e){prompt('Kopieer deze link:',b.dataset.u)}});
+}
+render(null);
+fetch(base+'status.json',{cache:'no-store'}).then(r=>r.json()).then(j=>render(j.feeds)).catch(()=>{});
+</script>
+</body>
+</html>

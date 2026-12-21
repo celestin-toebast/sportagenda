@@ -1,0 +1,192 @@
+{
+ "_uitleg": "Vaste evenementen die niet uit een databron komen. Pas gerust aan: datum = YYYY-MM-DD, eind = laatste dag (inclusief), tijd = lokale Nederlandse tijd (optioneel), duur_min = duur in minuten bij een tijd.",
+ "wielrennen": [
+  {
+   "titel": "🚴 Omloop Het Nieuwsblad",
+   "datum": "2027-02-27"
+  },
+  {
+   "titel": "🚴 Strade Bianche",
+   "datum": "2027-03-06"
+  },
+  {
+   "titel": "🚴 Milaan-San Remo",
+   "datum": "2027-03-20"
+  },
+  {
+   "titel": "🚴 Gent-Wevelgem",
+   "datum": "2027-03-28"
+  },
+  {
+   "titel": "🚴 Ronde van Vlaanderen",
+   "datum": "2027-04-04"
+  },
+  {
+   "titel": "🚴 Parijs-Roubaix",
+   "datum": "2027-04-11"
+  },
+  {
+   "titel": "🚴 Amstel Gold Race",
+   "datum": "2027-04-18"
+  },
+  {
+   "titel": "🚴 Waalse Pijl",
+   "datum": "2027-04-21"
+  },
+  {
+   "titel": "🚴 Luik-Bastenaken-Luik",
+   "datum": "2027-04-25"
+  },
+  {
+   "titel": "🚴 Giro d'Italia (Triëst → Rome)",
+   "datum": "2027-05-08",
+   "eind": "2027-05-30"
+  },
+  {
+   "titel": "🚴 Tour de France (Edinburgh → Parijs)",
+   "datum": "2027-07-02",
+   "eind": "2027-07-25"
+  },
+  {
+   "titel": "🚴 Tour de France Femmes",
+   "datum": "2027-07-30",
+   "eind": "2027-08-07"
+  },
+  {
+   "titel": "🚴 Vuelta a España",
+   "datum": "2027-09-04",
+   "eind": "2027-09-26"
+  },
+  {
+   "titel": "🚴 Ronde van Lombardije",
+   "datum": "2027-10-09"
+  }
+ ],
+ "hardlopen": [
+  {
+   "titel": "🏃 NN CPC Loop Den Haag – halve marathon",
+   "datum": "2027-03-14",
+   "tijd": "11:30",
+   "duur_min": 120,
+   "locatie": "Koningskade / Malieveld, Den Haag"
+  },
+  {
+   "titel": "🏃 Enschede Marathon",
+   "datum": "2027-04-11",
+   "locatie": "Enschede"
+  },
+  {
+   "titel": "🏃 Halve Marathon Zwolle (datum onder voorbehoud)",
+   "datum": "2027-06-12",
+   "locatie": "Zwolle",
+   "notitie": "Bronnen noemen zowel 5 als 12 juni; check halvemarathonzwolle.nl"
+  },
+  {
+   "titel": "🏃 Berlijn Marathon",
+   "datum": "2027-09-26",
+   "locatie": "Berlijn"
+  }
+ ],
+ "f1_reserve": {
+  "_uitleg": "Racedagen F1 2027 zolang de databron nog geen tijden heeft; verdwijnt vanzelf zodra die er zijn.",
+  "jaar": 2027,
+  "races": [
+   {
+    "titel": "🏎️ F1 GP Bahrein – race (sprintweekend)",
+    "datum": "2027-03-14"
+   },
+   {
+    "titel": "🏎️ F1 GP Saoedi-Arabië – race",
+    "datum": "2027-03-21"
+   },
+   {
+    "titel": "🏎️ F1 GP Australië – race (sprintweekend)",
+    "datum": "2027-04-04"
+   },
+   {
+    "titel": "🏎️ F1 GP Japan – race (sprintweekend)",
+    "datum": "2027-04-11"
+   },
+   {
+    "titel": "🏎️ F1 GP China – race",
+    "datum": "2027-04-18"
+   },
+   {
+    "titel": "🏎️ F1 GP Miami – race",
+    "datum": "2027-05-02"
+   },
+   {
+    "titel": "🏎️ F1 GP Canada – race (sprintweekend)",
+    "datum": "2027-05-23"
+   },
+   {
+    "titel": "🏎️ F1 GP Monaco – race (sprintweekend)",
+    "datum": "2027-06-06"
+   },
+   {
+    "titel": "🏎️ F1 GP Portugal – race",
+    "datum": "2027-06-20"
+   },
+   {
+    "titel": "🏎️ F1 GP Groot-Brittannië – race (sprintweekend)",
+    "datum": "2027-07-04"
+   },
+   {
+    "titel": "🏎️ F1 GP Oostenrijk – race",
+    "datum": "2027-07-11"
+   },
+   {
+    "titel": "🏎️ F1 GP België – race",
+    "datum": "2027-07-25"
+   },
+   {
+    "titel": "🏎️ F1 GP Hongarije – race",
+    "datum": "2027-08-01"
+   },
+   {
+    "titel": "🏎️ F1 GP Italië – race (sprintweekend)",
+    "datum": "2027-09-05"
+   },
+   {
+    "titel": "🏎️ F1 GP Spanje – race",
+    "datum": "2027-09-12"
+   },
+   {
+    "titel": "🏎️ F1 GP Azerbeidzjan – race",
+    "datum": "2027-09-26"
+   },
+   {
+    "titel": "🏎️ F1 GP Turkije – race",
+    "datum": "2027-10-03"
+   },
+   {
+    "titel": "🏎️ F1 GP Singapore – race",
+    "datum": "2027-10-10"
+   },
+   {
+    "titel": "🏎️ F1 GP Verenigde Staten – race",
+    "datum": "2027-10-24"
+   },
+   {
+    "titel": "🏎️ F1 GP Mexico – race",
+    "datum": "2027-10-31"
+   },
+   {
+    "titel": "🏎️ F1 GP Brazilië – race (sprintweekend)",
+    "datum": "2027-11-07"
+   },
+   {
+    "titel": "🏎️ F1 GP Las Vegas – race",
+    "datum": "2027-11-20"
+   },
+   {
+    "titel": "🏎️ F1 GP Qatar – race (sprintweekend)",
+    "datum": "2027-12-05"
+   },
+   {
+    "titel": "🏎️ F1 GP Abu Dhabi – race (sprintweekend)",
+    "datum": "2027-12-12"
+   }
+  ]
+ }
+}

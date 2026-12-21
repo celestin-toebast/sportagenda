@@ -1,0 +1,43 @@
+{
+ "feeds": {
+  "f1": {
+   "ok": true,
+   "events": 24,
+   "updated": "2026-12-21T12:55+00:00"
+  },
+  "motogp": {
+   "ok": false,
+   "error": "MotoGP-bron niet bereikbaar",
+   "events": null,
+   "updated": null
+  },
+  "feyenoord": {
+   "ok": false,
+   "error": "geen Feyenoord-wedstrijden gevonden",
+   "events": null,
+   "updated": null
+  },
+  "premier-league": {
+   "ok": false,
+   "error": "geen Premier League-wedstrijden gevonden",
+   "events": null,
+   "updated": null
+  },
+  "topduels": {
+   "ok": false,
+   "error": "geen topduels gevonden",
+   "events": null,
+   "updated": null
+  },
+  "wielrennen": {
+   "ok": true,
+   "events": 14,
+   "updated": "2026-12-21T12:55+00:00"
+  },
+  "hardlopen": {
+   "ok": true,
+   "events": 4,
+   "updated": "2026-12-21T12:55+00:00"
+  }
+ }
+}

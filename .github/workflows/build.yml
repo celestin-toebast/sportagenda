@@ -1,0 +1,32 @@
+name: Feeds bijwerken
+on:
+  schedule:
+    - cron: "17 3,9,15,21 * * *"
+  push:
+    branches: [main]
+    paths: ["scripts/**", "data/**", ".github/workflows/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: feeds
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Feeds bouwen
+        run: python scripts/build.py
+      - name: Opslaan als er iets veranderd is
+        run: |
+          git config user.name "sportagenda-bot"
+          git config user.email "sportagenda-bot@users.noreply.github.com"
+          git add feeds
+          if git diff --cached --quiet; then echo "Geen wijzigingen"; exit 0; fi
+          git commit -m "Feeds bijgewerkt"
+          git pull --rebase origin main
+          git push
