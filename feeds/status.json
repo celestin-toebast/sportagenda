@@ -6,8 +6,7 @@
    "updated": "2026-12-21T12:55+00:00"
   },
   "motogp": {
-   "ok": false,
-   "error": "MotoGP-bron niet bereikbaar",
+   "ok": true,
    "events": 24,
    "updated": "2026-12-21T12:56+00:00"
   },
