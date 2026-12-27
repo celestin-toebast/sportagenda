@@ -6,7 +6,8 @@
    "updated": "2026-12-21T12:55+00:00"
   },
   "motogp": {
-   "ok": true,
+   "ok": false,
+   "error": "MotoGP-bron niet bereikbaar",
    "events": 24,
    "updated": "2026-12-21T12:56+00:00"
   },
@@ -17,8 +18,8 @@
   },
   "premier-league": {
    "ok": true,
-   "events": 240,
-   "updated": "2026-12-23T15:55+00:00"
+   "events": 236,
+   "updated": "2026-12-27T03:56+00:00"
   },
   "topduels": {
    "ok": true,
